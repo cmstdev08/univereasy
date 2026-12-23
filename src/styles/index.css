@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #F7F8F7;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F4F2;
+  --color-primary: #168F78;
+  --color-primary-hover: #127663;
+  --color-primary-light: #E4F3EF;
+  --text-primary: #202925;
+  --text-secondary: #7B8580;
+  --border-default: #E8ECE9;
+  --color-success: #168F78;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --shadow-card: 0 1px 2px rgba(32, 41, 37, 0.04);
+  --shadow-popover: 0 10px 25px -5px rgba(32, 41, 37, 0.08), 0 4px 10px -4px rgba(32, 41, 37, 0.04);
+}
+
+.dark {
+  --bg-app: #0F1412;
+  --bg-surface: #171F1C;
+  --bg-muted: #1F2925;
+  --color-primary: #22B095;
+  --color-primary-hover: #1C9981;
+  --color-primary-light: #16332C;
+  --text-primary: #ECF1EE;
+  --text-secondary: #99A6A0;
+  --border-default: #2A3631;
+  --color-success: #22B095;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-popover: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+}
+
+@layer components {
+  .saltmoor-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .saltmoor-input {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .saltmoor-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Markdown & KaTeX styling */
+.prose-econ {
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.prose-econ h1,
+.prose-econ h2,
+.prose-econ h3,
+.prose-econ h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.prose-econ p {
+  margin-bottom: 0.75em;
+}
+
+.prose-econ ul,
+.prose-econ ol {
+  padding-left: 1.35rem;
+  margin-bottom: 0.75em;
+}
+
+.prose-econ ul {
+  list-style-type: disc;
+}
+
+.prose-econ ol {
+  list-style-type: decimal;
+}
+
+.prose-econ blockquote {
+  border-left: 3px solid var(--color-primary);
+  background-color: var(--bg-muted);
+  padding: 0.65rem 1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0.75rem 0;
+  color: var(--text-secondary);
+}
+
+.prose-econ table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.9rem;
+}
+
+.prose-econ th,
+.prose-econ td {
+  border: 1px solid var(--border-default);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose-econ th {
+  background-color: var(--bg-muted);
+  font-weight: 600;
+}
+
+.prose-econ code {
+  background-color: var(--bg-muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.875em;
+}
+
+.prose-econ pre {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.prose-econ pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
